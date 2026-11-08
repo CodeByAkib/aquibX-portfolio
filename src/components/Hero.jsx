@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { FiDownload, FiMail, FiChevronDown } from "react-icons/fi";
 import { FaGithub, FaLinkedin, FaInstagram, FaXTwitter } from "react-icons/fa6";
 import { profile, socials } from "../data/data";
-import profileImg from "../assets/profile.jpg";
+import profileImg from "../assets/profile.jpeg";
 
 const iconMap = {
   github: FaGithub,

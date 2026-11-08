@@ -14,7 +14,7 @@ import CustomCursor from "./components/CustomCursor";
 import ScrollToTop from "./components/ScrollToTop";
 import LoadingScreen from "./components/LoadingScreen";
 import useTheme from "./hooks/useTheme";
-
+import Experience from "./components/Experience";
 export default function App() {
   const { theme, toggleTheme } = useTheme();
   const [loading, setLoading] = useState(true);
@@ -34,6 +34,7 @@ export default function App() {
         <Hero />
         <About />
         <Skills />
+        <Experience />
         <Projects />
         <Education />
         <Certifications />
