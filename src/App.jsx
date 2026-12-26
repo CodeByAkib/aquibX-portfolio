@@ -13,10 +13,8 @@ import ParticleBackground from "./components/ParticleBackground";
 import CustomCursor from "./components/CustomCursor";
 import ScrollToTop from "./components/ScrollToTop";
 import LoadingScreen from "./components/LoadingScreen";
-import useTheme from "./hooks/useTheme";
 import Experience from "./components/Experience";
 export default function App() {
-  const { theme, toggleTheme } = useTheme();
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -29,7 +27,7 @@ export default function App() {
       <LoadingScreen show={loading} />
       <ParticleBackground />
       <CustomCursor />
-      <Navbar theme={theme} toggleTheme={toggleTheme} />
+      <Navbar />
       <main>
         <Hero />
         <About />

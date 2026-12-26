@@ -13,25 +13,25 @@ export default {
           700: "#1a1a2e",
         },
         accent: {
-          blue: "#3b82f6",
-          indigo: "#6366f1",
-          purple: "#8b5cf6",
-          violet: "#a855f7",
+          blue: "#38bdf8",
+          indigo: "#0ea5e9",
+          purple: "#06b6d4",
+          violet: "#22d3ee",
         },
       },
       fontFamily: {
-        display: ["Poppins", "sans-serif"],
+        display: ["Space Grotesk", "sans-serif"],
         body: ["Inter", "sans-serif"],
       },
       backgroundImage: {
         "gradient-main":
-          "linear-gradient(135deg, #3b82f6 0%, #6366f1 50%, #a855f7 100%)",
+          "linear-gradient(135deg, #22d3ee 0%, #06b6d4 50%, #0284c7 100%)",
         "gradient-radial-glow":
-          "radial-gradient(circle at 50% 0%, rgba(99,102,241,0.25), transparent 60%)",
+          "radial-gradient(circle at 50% 0%, rgba(34,211,238,0.2), transparent 60%)",
       },
       boxShadow: {
-        glow: "0 0 40px rgba(99, 102, 241, 0.35)",
-        "glow-lg": "0 0 80px rgba(139, 92, 246, 0.35)",
+        glow: "0 0 36px rgba(34, 211, 238, 0.28)",
+        "glow-lg": "0 0 70px rgba(6, 182, 212, 0.32)",
         premium: "0 8px 32px rgba(0, 0, 0, 0.35)",
       },
       animation: {

@@ -8,29 +8,33 @@ import {
 } from "react-icons/fi";
 
 import offerLetter from "../assets/adhocx-offer-letter.pdf";
+import adhocxLogo from "../assets/adhocx-logo.jpg";
 
 const experiences = [
   {
     id: 1,
-    role: "Frontend Developer Intern",
+    role: "Front End Developer Intern",
     company: "AdhocX",
-    organization: "Estemporaneo Technologies Private Limited",
+    organization: "Estemporaneo Technologies Pvt. Ltd.",
 
     // LinkedIn Company Profile
     linkedinUrl:
       "https://www.linkedin.com/company/adhocx/posts/?feedView=all",
 
     // Official Company Website
-    companyUrl: "https://www.adhocx.in/",
+    companyUrl: "https://www.adhocx.com/",
 
     location: "Hyderabad, Telangana",
-    duration: "Nov 2026 – Feb 2027",
-    status: "Selected",
+    duration: "Nov 2026 – Present",
+    status: "Current",
 
-    description:
-      "Selected for a 3-month Frontend Development internship at AdhocX. Looking forward to gaining hands-on industry experience, working with experienced developers, and strengthening my frontend development skills.",
+    responsibilities: [
+      "Developing and enhancing responsive web interfaces, dashboards, navigation bars, and website layouts using React.js, HTML, CSS, and JavaScript.",
+      "Implementing cross-device responsive designs, resolving UI issues, and maintaining visual consistency and user experience across existing web pages.",
+      "Collaborating with engineering team members using Git, GitHub, and Jira for version control, sprint task tracking, and code reviews.",
+    ],
 
-    type: "On-site Internship",
+    type: "On-site",
   },
 ];
 
@@ -39,7 +43,7 @@ export default function Experience() {
 
   return (
     <section id="experience" className="section-padding relative">
-      <div className="mx-auto max-w-5xl">
+      <div className="mx-auto max-w-[1440px]">
 
         {/* Section Heading */}
         <motion.div
@@ -47,16 +51,13 @@ export default function Experience() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="mb-16 text-center"
+          className="mb-10 text-center"
         >
-          <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-accent-purple">
-            Experience
-          </p>
-
-          <h2 className="font-display text-3xl font-bold sm:text-4xl">
-            My professional{" "}
-            <span className="text-gradient">journey</span>
+          <h2 className="font-display text-3xl font-bold tracking-tight [background-image:none] sm:text-4xl">
+            <span className="text-white">My</span>{" "}
+            <span className="text-sky-400">Experience</span>
           </h2>
+          <div className="mx-auto mt-3 h-1 w-14 rounded-full bg-sky-400" />
 
           <p className="mt-4 text-slate-400">
             Building experience, learning new technologies, and growing as a developer.
@@ -69,49 +70,48 @@ export default function Experience() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
-          whileHover={{ y: -5 }}
+          whileHover={{ y: -4 }}
           className="glass relative rounded-2xl p-6 shadow-premium transition-shadow hover:shadow-glow sm:p-8"
         >
           <div className="flex flex-col gap-5 sm:flex-row">
 
-            {/* Icon */}
-            <div className="grid h-14 w-14 shrink-0 place-items-center rounded-xl bg-gradient-main shadow-glow">
-              <FiBriefcase size={25} className="text-white" />
+            {/* Company Logo */}
+            <div className="h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-white/15 bg-white shadow-sm">
+              <img
+                src={adhocxLogo}
+                alt="AdhocX logo"
+                className="h-full w-full object-cover"
+              />
             </div>
 
             {/* Details */}
             <div className="flex-1">
 
-              {/* Role and Status */}
-              <div className="flex flex-wrap items-center gap-3">
-                <h3 className="font-display text-xl font-bold text-white">
-                  {experience.role}
-                </h3>
+              {/* Role */}
+              <h3 className="font-display text-xl font-bold text-white">
+                {experience.role}
+              </h3>
 
-                <span className="rounded-full border border-accent-purple/30 bg-accent-purple/10 px-3 py-1 text-xs font-semibold text-accent-purple">
-                  {experience.status}
+              {/* Organization - Clickable Company Name */}
+              <div className="mt-2 flex flex-wrap items-center gap-2 text-sm sm:text-base">
+                <span className="text-slate-400">
+                  {experience.organization}
                 </span>
+                <span className="text-slate-500">-</span>
+                <a
+                  href={experience.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 font-semibold text-gradient transition hover:opacity-80 hover:underline"
+                  title="Visit AdhocX LinkedIn Profile"
+                >
+                  {experience.company}
+                  <FiExternalLink size={14} />
+                </a>
               </div>
 
-              {/* Clickable Company Name - LinkedIn */}
-              <a
-                href={experience.linkedinUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-2 inline-flex items-center gap-1 text-lg font-semibold text-gradient transition hover:opacity-80 hover:underline"
-                title="Visit AdhocX LinkedIn Profile"
-              >
-                {experience.company}
-                <FiExternalLink size={14} />
-              </a>
-
-              {/* Organization */}
-              <p className="mt-1 text-sm text-slate-400">
-                {experience.organization}
-              </p>
-
-              {/* Duration and Location */}
-              <div className="mt-4 flex flex-wrap gap-4 text-sm text-slate-400">
+              {/* Duration, Location and Type */}
+              <div className="mt-4 flex flex-wrap items-center gap-5 text-sm text-slate-400 sm:text-[15px]">
 
                 <span className="flex items-center gap-2">
                   <FiCalendar />
@@ -123,43 +123,49 @@ export default function Experience() {
                   {experience.location}
                 </span>
 
-              </div>
-
-              {/* Description */}
-              <p className="mt-5 text-sm leading-relaxed text-slate-400">
-                {experience.description}
-              </p>
-
-              {/* Internship Type */}
-              <div className="mt-5">
-                <span className="rounded-lg bg-white/5 px-3 py-2 text-xs font-medium text-slate-300">
+                <span className="flex items-center gap-2">
+                  <FiBriefcase />
                   {experience.type}
                 </span>
+
               </div>
 
+              {/* Responsibilities */}
+              <ul className="mt-5 space-y-2.5 text-sm leading-relaxed text-slate-300 sm:text-[15px]">
+                {experience.responsibilities.map((item) => (
+                  <li key={item} className="flex items-start gap-2.5">
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-400" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+
               {/* Action Buttons */}
-              <div className="mt-7 flex flex-wrap gap-4">
+              <div className="mt-7 flex flex-wrap items-center gap-3.5">
 
                 {/* Official Company Website */}
-                <a
+                <motion.a
                   href={experience.companyUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-gradient-main px-5 py-3 text-sm font-semibold text-white shadow-glow transition hover:-translate-y-1 hover:shadow-glow-lg"
+                  whileHover={{ y: -2 }}
+                  whileTap={{ scale: 0.98 }}
+                  transition={{ type: "spring", stiffness: 420, damping: 26 }}
+                  className="btn-green group inline-flex items-center gap-2 rounded-md border border-[#62BA1B] bg-[#3F8E00] px-5 py-3 text-sm font-semibold text-white transition-all duration-200 hover:bg-[#47a000] hover:shadow-[0_6px_20px_rgba(98,186,27,0.3)]"
                 >
-                  Visit AdhocX
-                  <FiExternalLink size={16} />
-                </a>
+                  <span>Visit AdhocX</span>
+                  <FiExternalLink size={15} className="transition-transform duration-200 group-hover:translate-x-0.5" />
+                </motion.a>
 
                 {/* View Offer Letter */}
                 <a
                   href={offerLetter}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-slate-200 transition hover:-translate-y-1 hover:border-accent-purple hover:text-white"
+                  className="inline-flex items-center gap-2 rounded-md border border-white/15 bg-white/[0.03] px-5 py-3 text-sm font-medium text-slate-200 transition-colors duration-200 hover:border-white/30 hover:text-white"
                 >
-                  <FiFileText size={17} />
-                  See Offer Letter
+                  <FiFileText size={16} className="text-cyan-400" />
+                  <span>See Offer Letter</span>
                 </a>
 
               </div>

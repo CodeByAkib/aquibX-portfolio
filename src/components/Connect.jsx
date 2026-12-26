@@ -13,52 +13,69 @@ const iconMap = {
 export default function Connect() {
   return (
     <section id="connect" className="section-padding relative">
-      <div className="mx-auto max-w-7xl">
+      <div className="mx-auto max-w-[1440px]">
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.6 }}
-          className="mb-14 text-center"
+          transition={{ duration: 0.5 }}
+          className="mb-12 text-center"
         >
-          <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-accent-purple">
-            Connect With Me
-          </p>
-          <h2 className="font-display text-3xl font-bold sm:text-4xl">
-            Let's stay <span className="text-gradient">in touch</span>
+          <h2 className="font-display text-3xl font-bold tracking-tight [background-image:none] sm:text-4xl">
+            <span className="text-white">Connect</span>{" "}
+            <span className="text-sky-400">With Me</span>
           </h2>
+          <div className="mx-auto mt-3 h-1 w-14 rounded-full bg-sky-400" />
         </motion.div>
 
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid auto-rows-fr grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {socials.map((s, idx) => {
             const Icon = iconMap[s.id];
             return (
-              <motion.div
+              <div
                 key={s.id}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{ duration: 0.5, delay: idx * 0.08 }}
-                whileHover={{ y: -8 }}
-                className="glass flex flex-col items-center rounded-2xl p-7 text-center shadow-premium transition-shadow hover:shadow-glow"
+                className="group relative h-full rounded-2xl bg-gradient-to-br from-cyan-400/25 via-white/10 to-violet-500/25 p-[1px] transition-colors duration-200 hover:from-cyan-400/50 hover:via-sky-400/30 hover:to-violet-500/50"
               >
-                <div className="grid h-14 w-14 place-items-center rounded-full bg-gradient-main text-white shadow-glow">
-                  <Icon size={22} />
+                <div className="glass relative flex h-full flex-col items-center rounded-[15px] p-6 text-center">
+                  {/* Top-right minimal external-link indicator */}
+                  <a
+                    href={s.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Open ${s.platform} profile`}
+                    className="absolute right-4 top-4 text-slate-500 transition-colors duration-200 group-hover:text-cyan-300"
+                  >
+                    <FiArrowUpRight size={16} />
+                  </a>
+
+                  {/* Circular Icon Container */}
+                  <div className="mt-1 grid h-14 w-14 place-items-center rounded-full border border-cyan-400/25 bg-gradient-to-br from-cyan-400/15 to-violet-500/15 text-cyan-300">
+                    <Icon size={24} />
+                  </div>
+
+                  {/* Platform & Username */}
+                  <h3 className="mt-4 font-display text-lg font-bold text-white">
+                    {s.platform}
+                  </h3>
+                  <p className="mt-1 text-sm font-medium text-cyan-300/90">
+                    @{s.username}
+                  </p>
+                  <p className="mt-1.5 text-xs text-slate-400">{s.tagline}</p>
+
+                  {/* Primary Green Button */}
+                  <div className="mt-auto w-full pt-5">
+                    <a
+                      href={s.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-green inline-flex w-full items-center justify-center gap-1.5 rounded-md border border-[#62BA1B] bg-[#3F8E00] px-4 py-2.5 text-xs font-semibold text-white transition-colors duration-200 hover:bg-[#47a000]"
+                    >
+                      <span>Visit Profile</span>
+                      <FiArrowUpRight size={14} />
+                    </a>
+                  </div>
                 </div>
-                <h3 className="mt-4 font-display text-base font-semibold text-white">
-                  {s.platform}
-                </h3>
-                <p className="mt-1 text-sm text-slate-400">@{s.username}</p>
-                <p className="mt-2 text-xs text-slate-500">{s.tagline}</p>
-                <a
-                  href={s.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-5 inline-flex items-center gap-1.5 rounded-full border border-white/15 px-4 py-2 text-xs font-semibold text-slate-200 transition hover:border-accent-purple hover:text-white"
-                >
-                  Visit Profile <FiArrowUpRight />
-                </a>
-              </motion.div>
+              </div>
             );
           })}
         </div>

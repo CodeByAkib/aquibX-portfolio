@@ -27,7 +27,7 @@ export default function ParticleBackground() {
         r: Math.random() * 1.6 + 0.6,
         vx: (Math.random() - 0.5) * 0.25,
         vy: (Math.random() - 0.5) * 0.25,
-        hue: Math.random() > 0.5 ? 250 : 265,
+        hue: Math.random() > 0.5 ? 188 : 200,
       }));
     };
 
@@ -55,7 +55,7 @@ export default function ParticleBackground() {
             ctx.beginPath();
             ctx.moveTo(particles[i].x, particles[i].y);
             ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.strokeStyle = `rgba(139, 92, 246, ${0.12 * (1 - dist / 120)})`;
+            ctx.strokeStyle = `rgba(34, 211, 238, ${0.1 * (1 - dist / 120)})`;
             ctx.lineWidth = 1;
             ctx.stroke();
           }
@@ -88,11 +88,11 @@ export default function ParticleBackground() {
 
   return (
     <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-      {/* Gradient mesh blobs */}
-      <div className="absolute -top-40 -left-40 h-[32rem] w-[32rem] rounded-full bg-accent-purple/25 blur-[120px] animate-blob" />
-      <div className="absolute top-1/3 -right-40 h-[28rem] w-[28rem] rounded-full bg-accent-blue/20 blur-[120px] animate-blob [animation-delay:3s]" />
-      <div className="absolute bottom-0 left-1/4 h-[26rem] w-[26rem] rounded-full bg-accent-indigo/20 blur-[120px] animate-blob [animation-delay:6s]" />
-      <canvas ref={canvasRef} className="absolute inset-0 opacity-70" />
+      {/* Subtle dark ambient glows */}
+      <div className="absolute -top-40 -left-40 h-[30rem] w-[30rem] rounded-full bg-accent-purple/10 blur-[140px] animate-blob" />
+      <div className="absolute top-1/3 -right-40 h-[26rem] w-[26rem] rounded-full bg-accent-blue/[0.07] blur-[140px] animate-blob [animation-delay:3s]" />
+      <div className="absolute bottom-0 left-1/4 h-[24rem] w-[24rem] rounded-full bg-accent-indigo/[0.07] blur-[140px] animate-blob [animation-delay:6s]" />
+      <canvas ref={canvasRef} className="absolute inset-0 opacity-45" />
     </div>
   );
 }
