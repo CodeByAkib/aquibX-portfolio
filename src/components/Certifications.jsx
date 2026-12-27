@@ -51,7 +51,7 @@ export default function Certifications() {
                   {cert.name}
                 </h3>
                 <p className="mt-1.5 text-sm text-slate-400">{cert.organization}</p>
-                <div className="mt-auto pt-4">
+                <div className="mt-auto flex justify-center pt-4 sm:block">
                   <button
                     onClick={() => setActive(cert)}
                     className="btn-green inline-flex items-center gap-2 rounded-md border border-[#62BA1B] bg-[#3F8E00] px-4 py-2 text-xs font-semibold text-white transition-colors duration-200 hover:bg-[#47a000]"

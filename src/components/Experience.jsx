@@ -73,10 +73,10 @@ export default function Experience() {
           whileHover={{ y: -4 }}
           className="glass relative rounded-2xl p-6 shadow-premium transition-shadow hover:shadow-glow sm:p-8"
         >
-          <div className="flex flex-col gap-5 sm:flex-row">
+          <div className="flex flex-col gap-4 sm:flex-row sm:gap-5">
 
-            {/* Company Logo */}
-            <div className="h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-white/15 bg-white shadow-sm">
+            {/* Company Logo (Tablet & Desktop) */}
+            <div className="hidden h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-white/15 bg-white shadow-sm sm:block">
               <img
                 src={adhocxLogo}
                 alt="AdhocX logo"
@@ -87,10 +87,19 @@ export default function Experience() {
             {/* Details */}
             <div className="flex-1">
 
-              {/* Role */}
-              <h3 className="font-display text-xl font-bold text-white">
-                {experience.role}
-              </h3>
+              {/* Mobile: Logo + Role side by side | Desktop: Role */}
+              <div className="flex items-center gap-3.5 sm:block">
+                <div className="h-12 w-12 shrink-0 overflow-hidden rounded-xl border border-white/15 bg-white shadow-sm sm:hidden">
+                  <img
+                    src={adhocxLogo}
+                    alt="AdhocX logo"
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+                <h3 className="font-display text-lg font-bold leading-snug text-white sm:text-xl">
+                  {experience.role}
+                </h3>
+              </div>
 
               {/* Organization - Clickable Company Name */}
               <div className="mt-2 flex flex-wrap items-center gap-2 text-sm sm:text-base">
@@ -141,7 +150,7 @@ export default function Experience() {
               </ul>
 
               {/* Action Buttons */}
-              <div className="mt-7 flex flex-wrap items-center gap-3.5">
+              <div className="mt-7 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:items-center sm:gap-3.5">
 
                 {/* Official Company Website */}
                 <motion.a
@@ -151,7 +160,7 @@ export default function Experience() {
                   whileHover={{ y: -2 }}
                   whileTap={{ scale: 0.98 }}
                   transition={{ type: "spring", stiffness: 420, damping: 26 }}
-                  className="btn-green group inline-flex items-center gap-2 rounded-md border border-[#62BA1B] bg-[#3F8E00] px-5 py-3 text-sm font-semibold text-white transition-all duration-200 hover:bg-[#47a000] hover:shadow-[0_6px_20px_rgba(98,186,27,0.3)]"
+                  className="btn-green group inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md border border-[#62BA1B] bg-[#3F8E00] px-3 py-2.5 text-xs font-semibold text-white transition-all duration-200 hover:bg-[#47a000] hover:shadow-[0_6px_20px_rgba(98,186,27,0.3)] sm:px-5 sm:py-3 sm:text-sm"
                 >
                   <span>Visit AdhocX</span>
                   <FiExternalLink size={15} className="transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -162,7 +171,7 @@ export default function Experience() {
                   href={offerLetter}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-md border border-white/15 bg-white/[0.03] px-5 py-3 text-sm font-medium text-slate-200 transition-colors duration-200 hover:border-white/30 hover:text-white"
+                  className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md border border-white/15 bg-white/[0.03] px-3 py-2.5 text-xs font-medium text-slate-200 transition-colors duration-200 hover:border-white/30 hover:text-white sm:px-5 sm:py-3 sm:text-sm"
                 >
                   <FiFileText size={16} className="text-cyan-400" />
                   <span>See Offer Letter</span>

@@ -14,7 +14,7 @@ import careerCopilotLogo from "../assets/projects/career-copilot-logo.png";
 
 export const profile = {
   name: "Md Akib Khan",
-  brand: "AquibX",
+  brand: "Akib",
   roles: [
     "Software Engineer",
     "Frontend Developer",

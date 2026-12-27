@@ -16,7 +16,7 @@ export default function LoadingScreen({ show }) {
             animate={{ scale: 1, opacity: 1 }}
             transition={{ duration: 0.6 }}
           >
-            AquibX
+            Akib
           </motion.div>
           <div className="mt-6 h-[3px] w-40 overflow-hidden rounded-full bg-white/10">
             <motion.div

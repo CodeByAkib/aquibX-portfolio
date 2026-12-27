@@ -72,6 +72,14 @@ html.light h6.text-white {
   border-radius: 999px;
 }
 
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 /* Glassmorphism card */
 .glass {
   background: rgba(12, 12, 16, 0.82);

@@ -30,8 +30,7 @@ export default function Footer() {
             }}
             className="inline-block font-display text-2xl font-bold tracking-tight"
           >
-            <span className="text-white">Aquib</span>
-            <span className="text-sky-400">X</span>
+            <span className="text-white">Md. Akib Khan</span>
           </a>
           <p className="mx-auto mt-2.5 max-w-xs text-sm leading-relaxed text-slate-400 md:mx-0">
             Building scalable, user-friendly web experiences — one project at a time.

@@ -2,7 +2,6 @@ import { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import {
   FiSend,
-  FiMail,
   FiCheckCircle,
   FiAlertCircle,
 } from "react-icons/fi";
@@ -215,14 +214,7 @@ export default function Contact() {
                 </div>
               </div>
 
-              <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                <a
-                  href="mailto:mdaquibkhan1133@gmail.com"
-                  className="inline-flex w-fit items-center gap-2 rounded-lg border border-white/10 bg-white/[0.03] px-3.5 py-2 text-xs font-medium text-slate-300 transition-colors hover:border-cyan-400/40 hover:text-cyan-300"
-                >
-                  <FiMail className="h-3.5 w-3.5 text-cyan-400" />
-                  <span>mdaquibkhan1133@gmail.com</span>
-                </a>
+              <div className="mt-6 flex justify-center">
                 <button
                   type="submit"
                   disabled={status === "sending"}

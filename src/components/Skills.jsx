@@ -38,17 +38,13 @@ export default function Skills() {
           <div className="mx-auto mt-3 h-1 w-14 rounded-full bg-sky-400" />
         </motion.div>
 
-        <div className="grid auto-rows-fr grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {categories.map(([category, items], idx) => {
+        <div className="no-scrollbar flex gap-4 overflow-x-auto pb-1 sm:grid sm:auto-rows-fr sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:pb-0 lg:grid-cols-3">
+          {categories.map(([category, items]) => {
             const Icon = categoryIcons[category] || FiCode;
             return (
-              <motion.div
+              <div
                 key={category}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.45, delay: idx * 0.05 }}
-                className="glass group flex h-full flex-col rounded-2xl p-6 transition-colors duration-200 hover:border-cyan-400/40"
+                className="glass group flex h-auto w-[85%] shrink-0 flex-col rounded-2xl p-6 transition-colors duration-200 hover:border-cyan-400/40 sm:h-full sm:w-auto sm:shrink"
               >
                 <div className="mb-5 flex items-center gap-3.5">
                   <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-cyan-400/25 bg-cyan-400/10 text-cyan-400">
@@ -69,7 +65,7 @@ export default function Skills() {
                     </span>
                   ))}
                 </div>
-              </motion.div>
+              </div>
             );
           })}
         </div>

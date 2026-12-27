@@ -10,10 +10,10 @@ import Connect from "./components/Connect";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import ParticleBackground from "./components/ParticleBackground";
-import CustomCursor from "./components/CustomCursor";
 import ScrollToTop from "./components/ScrollToTop";
 import LoadingScreen from "./components/LoadingScreen";
 import Experience from "./components/Experience";
+import Chatbot from "./components/Chatbot";
 export default function App() {
   const [loading, setLoading] = useState(true);
 
@@ -26,7 +26,6 @@ export default function App() {
     <>
       <LoadingScreen show={loading} />
       <ParticleBackground />
-      <CustomCursor />
       <Navbar />
       <main>
         <Hero />
@@ -41,6 +40,7 @@ export default function App() {
       </main>
       <Footer />
       <ScrollToTop />
+      <Chatbot />
     </>
   );
 }
